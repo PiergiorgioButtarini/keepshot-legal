@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keepshot — Privacy Policy / Informativa sulla Privacy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #1c1b19;
+      --muted: #5f5b53;
+      --border: #dfd9ce;
+      --accent: #d95d1e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1e1e1c;
+        --text: #f0ede6;
+        --muted: #aba59a;
+        --border: #32312d;
+        --accent: #f07b3f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 2rem 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    h3 {
+      margin: 1.25rem 0 0.4rem;
+      font-size: 1rem;
+    }
+    p, li { color: var(--text); }
+    .meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    nav {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    nav a:hover { border-color: var(--accent); }
+    .summary {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0 1.5rem;
+    }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 600px) {
+      main { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Keepshot Privacy Policy</h1>
+      <p class="meta">Package: <code>com.photocleanernn.keepshot</code> · Effective date / Data di entrata in vigore: 2026-12-26</p>
+      <nav aria-label="Language selection">
+        <a href="#en">English</a>
+        <a href="#it">Italiano</a>
+      </nav>
+    </header>
+
+    <section id="en" lang="en">
+      <h2>English</h2>
+      <div class="summary">
+        <strong>Short version:</strong> Keepshot works 100% offline. It has no internet permission, collects no personal data, sends nothing off your phone, and disables Android backups and device-to-device transfers.
+      </div>
+
+      <h3>1. No Network Access &amp; Zero Data Collection</h3>
+      <p>Keepshot does not request the <code>INTERNET</code> permission, and explicitly removes <code>ACCESS_NETWORK_STATE</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, and <code>WAKE_LOCK</code> from its merged Android manifest during the build. The app contains no analytics, SDK telemetry, advertising SDKs, crash-reporting services, or remote servers. No data is collected, sold, or shared with third parties.</p>
+
+      <h3>2. On-Device AI Processing</h3>
+      <p>All photo analysis, visual similarity grouping, quality scoring, document/QR detection, and portrait protection run strictly locally on your device using bundled on-device models, including:</p>
+      <ul>
+        <li><strong>DINOv3</strong> — Built with DINOv3 by Meta (ViT-Small, on-device INT8 model) for visual similarity and quality scoring.</li>
+        <li><strong>MediaPipe BlazeFace</strong> — by Google LLC (Apache License 2.0) for on-device face and blink detection guardrails.</li>
+      </ul>
+      <p>Your photos and computed embeddings never leave your phone.</p>
+
+      <h3>3. Photos &amp; Optional Location Metadata</h3>
+      <p>To find similar shots, duplicates, screenshots, blurry photos, and documents, Keepshot reads images through Android's MediaStore API using the photo permissions you grant (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code> for selected-photos access on Android 14+, or <code>READ_EXTERNAL_STORAGE</code> on Android 12 and below). If you grant optional <code>ACCESS_MEDIA_LOCATION</code>, Keepshot reads EXIF GPS coordinates solely on-device to tell apart photos taken in different places. Location metadata is never transmitted or shared.</p>
+
+      <h3>4. Backups &amp; Device Transfer Disabled</h3>
+      <p>Keepshot sets <code>android:allowBackup="false"</code> and explicitly excludes all storage domains (<code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code>, and <code>external</code>) from both Android cloud backup and device-to-device transfer. Local SQLite caches, image embeddings, EXIF location values, and MediaStore identifiers stay strictly on this device.</p>
+
+      <h3>5. Deleting Photos (Android System Trash)</h3>
+      <p>Keepshot never deletes photos silently. Items you send away wait in the local Quarantine view until you explicitly request deletion. Moving items to trash always goes through Android's system confirmation dialog and places photos in Android's system trash, where they usually stay for 30 days before permanent removal. Storage space is freed only after your phone empties its trash (or you empty it yourself).</p>
+
+      <h3>6. Optional Local Notifications</h3>
+      <p>Daily cleanup reminders are optional and off unless you enable them. When enabled, Keepshot schedules local alarms strictly on your device (and re-arms them after a reboot, time change, or time zone change) using <code>POST_NOTIFICATIONS</code> and <code>RECEIVE_BOOT_COMPLETED</code>. No push notification service is used.</p>
+
+      <h3>7. Diagnostic Logs</h3>
+      <p>Any diagnostic logs or scan statistics generated by the app are stored strictly locally on your device. They are never uploaded automatically and are shared only if you explicitly choose to tap the Share action and send them yourself.</p>
+
+      <h3>8. Children's Privacy</h3>
+      <p>Because Keepshot does not collect or transmit any personal information from any user, it does not knowingly collect personal data from children.</p>
+
+      <h3>9. Changes &amp; Contact</h3>
+      <p>If this policy is updated in a future release, the new version and effective date will be published with the app listing and repository. For privacy questions, contact:</p>
+      <p>Email: <a href="mailto:pgspoty@proton.me">pgspoty@proton.me</a></p>
+    </section>
+
+    <hr>
+
+    <section id="it" lang="it">
+      <h2>Italiano</h2>
+      <div class="summary">
+        <strong>In breve:</strong> Keepshot funziona al 100% offline. Non ha il permesso di accesso a Internet, non raccoglie dati personali, non invia nulla fuori dal telefono e disabilita backup e trasferimenti tra dispositivi.
+      </div>
+
+      <h3>1. Nessun accesso alla rete e zero raccolta dati</h3>
+      <p>Keepshot non richiede il permesso <code>INTERNET</code> e rimuove esplicitamente <code>ACCESS_NETWORK_STATE</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code> e <code>WAKE_LOCK</code> dal manifest Android durante la build. L'app non contiene strumenti di analytics, telemetria SDK, SDK pubblicitari, sistemi di crash reporting né server remoti. Nessun dato viene raccolto, venduto o condiviso con terze parti.</p>
+
+      <h3>2. Elaborazione AI sul dispositivo</h3>
+      <p>Tutte le analisi delle foto, il raggruppamento per somiglianza visiva, la valutazione della qualità, il riconoscimento di documenti/codici QR e la protezione dei ritratti avvengono esclusivamente in locale sul tuo dispositivo tramite modelli inclusi nell'app, tra cui:</p>
+      <ul>
+        <li><strong>DINOv3</strong> — Built with DINOv3 di Meta (ViT-Small, modello INT8 sul dispositivo) per somiglianza visiva e qualità.</li>
+        <li><strong>MediaPipe BlazeFace</strong> — di Google LLC (Apache License 2.0) per il rilevamento locale di volti e occhi chiusi.</li>
+      </ul>
+      <p>Le tue foto e gli embedding calcolati non lasciano mai il telefono.</p>
+
+      <h3>3. Foto e metadati di posizione opzionali</h3>
+      <p>Per individuare scatti simili, duplicati, screenshot, foto sfocate e documenti, Keepshot legge le immagini tramite l'API MediaStore di Android usando i permessi fotografici concessi (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VISUAL_USER_SELECTED</code> per l'accesso alle sole foto selezionate su Android 14+ o <code>READ_EXTERNAL_STORAGE</code> su Android 12 e precedenti). Se concedi il permesso opzionale <code>ACCESS_MEDIA_LOCATION</code>, Keepshot legge le coordinate GPS EXIF esclusivamente sul dispositivo per distinguere foto scattate in luoghi diversi. La posizione non viene mai trasmessa né condivisa.</p>
+
+      <h3>4. Backup e trasferimento tra dispositivi disabilitati</h3>
+      <p>Keepshot imposta <code>android:allowBackup="false"</code> ed esclude esplicitamente tutti i domini di archiviazione (<code>root</code>, <code>file</code>, <code>database</code>, <code>sharedpref</code> ed <code>external</code>) sia dal backup cloud Android sia dal trasferimento diretto tra dispositivi. Il database SQLite locale, gli embedding, le coordinate GPS e gli identificativi MediaStore restano esclusivamente sul dispositivo.</p>
+
+      <h3>5. Eliminazione delle foto (Cestino di sistema Android)</h3>
+      <p>Keepshot non elimina mai le foto in modo silenzioso. Gli elementi scartati restano nella schermata Quarantena finché non richiedi esplicitamente di cestinarli. Lo spostamento nel cestino passa sempre dalla finestra di conferma di sistema Android e conserva le foto nel cestino di Android, di solito per 30 giorni prima della rimozione definitiva. Lo spazio di archiviazione si libera solo dopo che il telefono svuota il cestino (o quando lo svuoti manualmente).</p>
+
+      <h3>6. Notifiche locali opzionali</h3>
+      <p>I promemoria giornalieri sono opzionali e attivi solo se li abiliti. Quando sono attivi, Keepshot pianifica allarmi locali esclusivamente sul dispositivo (e li riattiva dopo riavvio o cambio di ora/fuso orario) tramite <code>POST_NOTIFICATIONS</code> e <code>RECEIVE_BOOT_COMPLETED</code>. Non viene usato alcun servizio di notifiche push.</p>
+
+      <h3>7. Log diagnostici</h3>
+      <p>Eventuali log diagnostici o statistiche di scansione generati dall'app restano salvati esclusivamente in locale sul dispositivo. Non vengono mai caricati automaticamente e vengono condivisi solo se premi esplicitamente il comando Condividi per inviarli tu stesso.</p>
+
+      <h3>8. Privacy dei minori</h3>
+      <p>Poiché Keepshot non raccoglie né trasmette informazioni personali di alcun utente, non raccoglie consapevolmente dati personali di minori.</p>
+
+      <h3>9. Modifiche e contatti</h3>
+      <p>Eventuali aggiornamenti della presente informativa saranno pubblicati con la relativa data di entrata in vigore nella scheda dell'app e nel repository. Per domande sulla privacy:</p>
+      <p>Email: <a href="mailto:pgspoty@proton.me">pgspoty@proton.me</a></p>
+    </section>
+  </main>
+</body>
+</html>
